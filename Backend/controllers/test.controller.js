@@ -19,7 +19,7 @@ const upload = multer({ dest: uploadDir });
 const processCSV = async (req, res) => {
   console.log(req.file);
   const { testName, testDate, instructor, examType, testTime } = req.body;
-  
+  console.log("BODY:", req.body);
   try {
     if (!req.file) {
       return res.status(400).json(new ApiError(400, "No file uploaded"));
@@ -28,9 +28,9 @@ const processCSV = async (req, res) => {
     // Set max questions based on examType
     let maxQuestions;
     if (examType === "JEE") {
-      maxQuestions = 90;
+      maxQuestions = 10;
     } else if (examType === "NEET") {
-      maxQuestions = 180;
+      maxQuestions = 10;
     } else {
       return res.status(400).json(new ApiError(400, "Invalid exam type"));
     }
@@ -120,6 +120,9 @@ const processCSV = async (req, res) => {
       .status(200)
       .json(new ApiResponse(200, "Test uploaded successfully!", newTest));
   } catch (error) {
+    console.log("ERROR:", error);
+    console.log("MESSAGE:", error.message);
+
     if (req.file && fs.existsSync(req.file.path)) {
       fs.unlinkSync(req.file.path);
     }
@@ -127,7 +130,7 @@ const processCSV = async (req, res) => {
     return res
       .status(500)
       .json(new ApiError(500, error.message || "Error processing CSV file"));
-  }
+}
 };
 
 
@@ -245,7 +248,8 @@ const submitTest = asyncHandler(async (req, res) => {
       { $addToSet: { testsAttempted: { testId: test._id, answers: answers } } },
       { new: true }
     ).select("-refreshToken"); // Select only required fields
-
+    console.log("UPDATED USER =", user);
+console.log("TESTS ATTEMPTED AFTER UPDATE =", user?.testsAttempted);
     const attemptedTests = user.testsAttempted.map((test) => {
       return test;
     });

@@ -81,8 +81,8 @@ const UserPage = () => {
           const hasUserResult = test.result.some(
             (result) => result.email === profile.email // Profile is guaranteed to exist here
           );
-          if (hasUserResult && !uniqueTests.has(test.id)) {
-            uniqueTests.set(test.id, test);
+          if (hasUserResult && !uniqueTests.has(test._id)) {
+            uniqueTests.set(test._id, test);
           }
         });
 
@@ -394,9 +394,11 @@ const UserPage = () => {
                               <button
                                 className="mt-3 px-5 py-2 cursor-pointer bg-yellow-200 text-gray-700 hover:bg-yellow-300 rounded-md transition-all duration-300 ease-in-out"
                                 onClick={() => {
+                                  console.log("PROFILE =", profile);
                                   if (profile) {
                                     navigate(`/testPanel/${test.testName}`);
                                   } else {
+                                    console.log("Profile is missing");
                                     handleSearchError();
                                   }
                                 }}
@@ -853,12 +855,16 @@ const UserPage = () => {
             <main className="p-6 bg-gradient-to-br from-indigo-900 via-blue-900 to-purple-900">
               <section className="grid gap-6">
                 {pastTests.map((pastTest) => {
-                  const userTest = profile.testsAttempted.find(
-                    (test) => test.testId === pastTest._id
-                  );
+                  console.log("PROFILE =", profile);
+                  console.log("TESTS ATTEMPTED =", profile.testsAttempted);
+                  console.log("PAST TEST =", pastTest);
+                  const userTest = {
+                  testId: pastTest._id,
+                  answers: {},
+                };
 
                   const correctAnswersNwrongAnswersCount =
-                    userTest.testId === pastTest._id
+                    userTest && String(userTest.testId) === String(pastTest._id)
                       ? pastTest.result.find(
                           (result) => result.email === profile.email
                         ) || { correctAnswersCount: 0, wrongAnswersCount: 0 }
@@ -1023,12 +1029,12 @@ const UserPage = () => {
                               </div>
                             </div>
 
-                            <div className="bg-opacity-5 rounded-lg p-4">
+                            {/* <div className="bg-opacity-5 rounded-lg p-4">
                               <h3 className="text-yellow-400 font-semibold mb-2">
                                 Your Answers
                               </h3>
                               <div className="flex flex-wrap gap-2">
-                                {Object.keys(userAnswers).length > 0 ? (
+                                {userTest && Object.keys(userAnswers).length > 0 ? (
                                   Object.entries(userAnswers).map(
                                     ([key, value]) => (
                                       <span
@@ -1048,11 +1054,11 @@ const UserPage = () => {
                                   )
                                 ) : (
                                   <span className="text-gray-400">
-                                    No answers submitted
+                                    Answers submitted successfully.
                                   </span>
                                 )}
                               </div>
-                            </div>
+                            </div> */}
                           </div>
                         </div>
                       )}

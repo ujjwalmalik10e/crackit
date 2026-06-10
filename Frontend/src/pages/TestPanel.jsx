@@ -150,8 +150,7 @@ const TestPanel = () => {
                 </p>
               </div>
             </div>
-            {currentTime === testInfo.startTime &&
-            formattedDate === formatDate(testInfo.testDate) ? (
+            {true ? (
               <button
                 className="bg-gradient-to-r cursor-pointer from-amber-400 to-amber-600 text-lg px-5 py-3 text-white rounded-xl mt-6 shadow-md hover:shadow-xl transition-transform transform hover:scale-105"
                 onClick={handleShowRules}

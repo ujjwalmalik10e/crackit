@@ -251,7 +251,7 @@ const TestPage = () => {
 
                 {/* Options */}
                 <div className="space-y-3">
-                  {question.options.map((option, index) => (
+                  {question?.options?.map((option, index) => (
                     <div
                       key={index}
                       className="border rounded-lg p-3 hover:bg-blue-50 transition-colors"

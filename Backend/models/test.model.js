@@ -33,7 +33,7 @@ const testSchema = new mongoose.Schema({
   },
   totalQuestionsCount: {
     type: Number,
-    enum: [90, 6],
+    enum: [10 , 90 , 180],
   },
   answers: {
     type: [[String]],
